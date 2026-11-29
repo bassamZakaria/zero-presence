@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Zero Presence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Zero Presence</h1>
+    <nav aria-label="Platforms" id="tabs"></nav>
+    <a href="emails.html">Email clean-up <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="h-setup">
+      <h2 id="h-setup">1. Set up</h2>
+      <p id="how-to" class="hint"></p>
+      <ul id="pages"></ul>
+      <label>
+        <span id="me-label"></span>
+        <input id="me" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="detect" type="button">Detect from the open tab</button>
+      <div id="lists"></div>
+      <label>
+        Friends (one per line; anything on their posts is kept)
+        <textarea id="friends" rows="5" spellcheck="false"></textarea>
+      </label>
+      <p id="friends-count" class="hint"></p>
+    </section>
+
+    <section aria-labelledby="h-scan">
+      <h2 id="h-scan">2. Scan (nothing is removed yet)</h2>
+      <button id="scan" type="button">Scan this page</button>
+      <label id="file-wrap" hidden><span id="file-label"></span> <input id="file" type="file"></label>
+      <button id="clear" type="button" class="secondary">Clear list</button>
+      <button id="diagnose" type="button" class="secondary">Copy problem report (no personal info)</button>
+      <pre id="diag" hidden></pre>
+    </section>
+
+    <section aria-labelledby="h-review">
+      <h2 id="h-review">3. Review</h2>
+      <p id="summary"></p>
+      <button id="tick-unknown" type="button" class="secondary">Tick all "Check yourself" items</button>
+      <div class="table-wrap" role="region" aria-labelledby="h-review" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Remove?</th><th scope="col">Type</th><th scope="col">Whose post</th><th scope="col">Likes + replies</th><th scope="col">Decision</th><th scope="col">Item</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="more-rows" class="hint"></p>
+    </section>
+
+    <section aria-labelledby="h-run">
+      <h2 id="h-run">4. Remove</h2>
+      <p class="hint">Removes the ticked items slowly, with a pause between each, up to the daily limit. Keep the platform tab open. Each item is checked again on the page right before it is removed.</p>
+      <button id="confirm" type="button" class="danger" aria-describedby="confirm-hint">Confirm and remove ticked items</button>
+      <p id="confirm-hint" class="hint"></p>
+      <button id="resume" type="button" hidden>Resume</button>
+      <button id="stop" type="button" class="secondary" disabled>Stop</button>
+      <p id="progress" role="status"></p>
+      <ol id="log" class="log"></ol>
+    </section>
+
+    <section aria-labelledby="h-settings">
+      <h2 id="h-settings">Settings</h2>
+      <label>Keep comments and reposts with at least this many likes + replies <input id="threshold" type="number" min="1"></label>
+      <label>Shortest pause (seconds) <input id="delay-min" type="number" min="1"></label>
+      <label>Longest pause (seconds) <input id="delay-max" type="number" min="1"></label>
+      <label>Daily limit for this platform <input id="cap" type="number" min="1"></label>
+      <button id="wipe" type="button" class="secondary">Delete all saved data</button>
+    </section>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="../enums.js"></script>
+  <script src="../rules.js"></script>
+  <script src="../parsers.js"></script>
+  <script src="platforms.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

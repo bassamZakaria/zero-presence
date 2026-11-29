@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Zero Presence",
+  "version": "0.1.0",
+  "description": "Removes your likes, reposts and comments on Instagram, TikTok, Facebook and X, keeping your own, your friends' and popular ones.",
+  "action": { "default_title": "Open Zero Presence" },
+  "background": { "service_worker": "src/background.js" },
+  "permissions": ["storage", "unlimitedStorage"],
+  "minimum_chrome_version": "116",
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://www.tiktok.com/*",
+    "https://www.facebook.com/*",
+    "https://x.com/*"
+  ],
+  "content_scripts": [
+    { "matches": ["https://www.instagram.com/*"], "js": ["src/enums.js", "src/rules.js", "src/parsers.js", "src/content/core.js", "src/content/instagram.js"] },
+    { "matches": ["https://www.tiktok.com/*"], "js": ["src/enums.js", "src/rules.js", "src/parsers.js", "src/content/core.js", "src/content/tiktok.js"] },
+    { "matches": ["https://www.facebook.com/*"], "js": ["src/enums.js", "src/rules.js", "src/parsers.js", "src/content/core.js", "src/content/facebook.js"] },
+    { "matches": ["https://x.com/*"], "js": ["src/enums.js", "src/rules.js", "src/parsers.js", "src/content/core.js", "src/content/x.js"] }
+  ]
+}

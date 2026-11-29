@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fafafa;
+  --fg: #1d1d1f;
+  --muted: #5f6368;
+  --line: #d9d9de;
+  --card: #ffffff;
+  --accent: #1a5fd0;
+  --danger: #b3261e;
+  --keep: #e7f4ea;
+  --unknown: #fff4d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416;
+    --fg: #ececef;
+    --muted: #a3a3ab;
+    --line: #34343a;
+    --card: #1d1d21;
+    --accent: #7aa7ff;
+    --danger: #ff8a80;
+    --keep: #1f3324;
+    --unknown: #3a3118;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+header, main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+h3 { font-size: 1rem; margin: 0 0 8px; overflow-wrap: anywhere; }
+a, .link { color: var(--accent); }
+
+section, .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+label { display: block; margin: 8px 0; }
+input:not([type="checkbox"]), textarea, select {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin-top: 4px;
+  padding: 6px 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+}
+textarea { max-width: none; }
+
+button {
+  font: inherit;
+  margin: 4px 8px 4px 0;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--card);
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--accent); }
+button.danger { background: var(--danger); border-color: var(--danger); }
+button.link { background: none; border: none; padding: 0; margin: 0; text-decoration: underline; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#tabs button[aria-pressed="false"] { background: transparent; color: var(--accent); }
+
+.hint { color: var(--muted); }
+#status:not(:empty) { padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--card); }
+
+.table-wrap { overflow-x: auto; }
+.table-wrap:focus-visible { outline: 2px solid var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:nth-child(4) { font-variant-numeric: tabular-nums; }
+td:last-child { max-width: 360px; overflow-wrap: anywhere; }
+/* data-action values must match Zero.Action in src/enums.js */
+tr[data-action="keep"] { background: var(--keep); }
+tr[data-action="unknown"] { background: var(--unknown); }
+
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); padding: 8px; border-radius: 6px; }
+.log { max-height: 240px; overflow-y: auto; font-size: 0.85rem; color: var(--muted); }
+.accounts li { margin: 6px 0; }
+.accounts label { display: inline; margin: 0 8px; }
+#cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+#cards .card { margin: 0; }
